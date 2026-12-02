@@ -1,0 +1,86 @@
+\documentclass[10pt]{article}
+% texpane: resume
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=0.55in]{geometry} % small margins for dense pages
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{rulecolor}{HTML}{555555} % color of section rules
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0pt,topsep=1pt,parsep=0pt}
+
+% Section headings: bold small capitals with a thin rule
+\titleformat{\section}{\normalsize\bfseries\scshape}{}{0em}{}[{\color{rulecolor}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+% \entry{Title}{Dates}{Subtitle}{Location}  (one line: title, subtitle, dates)
+\newcommand{\entry}[4]{%
+  \begin{tabularx}{\textwidth}{@{}X@{\hspace{1em}}r@{}}
+    \textbf{#1}, \textit{#3}, #4 & #2
+  \end{tabularx}\par\vspace{1pt}}
+
+\begin{document}
+
+% Header
+\begin{center}
+  {\LARGE\bfseries Alex Morgan}\\[2pt]
+  \small Springfield, OR \enspace$\cdot$\enspace (555) 010-2030 \enspace$\cdot$\enspace
+  \href{mailto:alex.morgan@example.com}{alex.morgan@example.com} \enspace$\cdot$\enspace
+  \href{https://example.com/alexmorgan}{example.com/alexmorgan}
+\end{center}
+
+\section{Summary}
+Software engineer with ten years of experience in backend services, data tooling, and team leadership.
+Known for clear documentation, steady delivery, and well-tested systems.
+
+\section{Experience}
+\entry{Staff Software Engineer}{2023 -- Present}{Brightwater Systems}{Portland, OR}
+\begin{itemize}
+  \item Own the architecture of the order-processing platform serving 2 million requests per day.
+  \item Cut average response time by 40\% through a redesign of the caching layer.
+  \item Introduced integration testing that reduced production incidents by a third.
+  \item Mentor six engineers and lead the monthly design review.
+\end{itemize}
+\entry{Senior Software Engineer}{2020 -- 2023}{Northfield Analytics}{Eugene, OR}
+\begin{itemize}
+  \item Built the reporting service used daily by 200 analysts, replacing manual spreadsheets.
+  \item Wrote data import tools that handle files with over ten million rows.
+  \item Improved build times by 55\% through caching and dependency cleanup.
+  \item Led a team of four through a migration from a monolith to services.
+\end{itemize}
+\entry{Software Engineer}{2017 -- 2020}{Lakeside Logistics}{Salem, OR}
+\begin{itemize}
+  \item Developed route-planning features that lowered fuel costs by 8\% across the fleet.
+  \item Automated nightly reports, saving about ten staff hours each week.
+  \item Added monitoring and alerting that cut mean time to recovery in half.
+\end{itemize}
+\entry{Junior Developer}{2015 -- 2017}{Pinecrest Software}{Springfield, OR}
+\begin{itemize}
+  \item Fixed bugs and built small features for a customer scheduling product.
+  \item Wrote the first automated test suite for the company's main application.
+  \item Helped move deployments from manual steps to a scripted pipeline.
+\end{itemize}
+
+\section{Education}
+\entry{B.S. in Computer Science}{2011 -- 2015}{Cascade Valley University}{Springfield, OR}
+
+\section{Skills}
+\textbf{Languages:} Python, TypeScript, SQL, Go, Bash \quad \textbf{Tools:} Git, Docker, PostgreSQL, Linux, GitHub Actions \\
+\textbf{Practices:} Code review, test-driven development, system design, technical writing
+
+\section{Projects}
+\entry{Trailhead}{2023}{Open-source hiking log}{\href{https://example.com/trailhead}{example.com/trailhead}}
+\begin{itemize}
+  \item Web app for logging hikes with maps and elevation charts; five contributors and over 300 stars.
+\end{itemize}
+
+\end{document}

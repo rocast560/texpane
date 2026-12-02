@@ -1,0 +1,87 @@
+\documentclass[10.5pt]{article}
+% texpane: resume
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=0.85in]{geometry} % page margins
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{E0573F} % the one accent color; change it here
+
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+
+% Section headings: bold accent color, no rule
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+
+% \entry{Title}{Dates}{Subtitle}{Location}
+\newcommand{\entry}[4]{%
+  \begin{tabularx}{\textwidth}{@{}X@{\hspace{1em}}r@{}}
+    \textbf{#1} & {\color{accent}#2} \\
+    #3 & #4
+  \end{tabularx}\par\vspace{2pt}}
+
+\begin{document}
+
+% Header: name on the left, details in two columns on the right
+\begin{minipage}[c]{0.46\textwidth}
+  {\fontsize{26}{28}\selectfont\bfseries Alex\\Morgan}\\[4pt]
+  {\color{accent}Software Engineer}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.5\textwidth}
+  \small
+  \begin{tabularx}{\textwidth}{@{}Xl@{}}
+    Springfield, OR & (555) 010-2030 \\
+    \href{mailto:alex.morgan@example.com}{alex.morgan@example.com} &
+    \href{https://example.com/alexmorgan}{example.com/alexmorgan} \\
+  \end{tabularx}
+\end{minipage}
+
+\section{Summary}
+Software engineer with six years of experience building reliable web services and internal tools.
+Comfortable owning a feature from design through deployment, and known for clear documentation
+and steady, well-tested delivery.
+
+\section{Experience}
+\entry{Senior Software Engineer}{Mar 2022 -- Present}{Brightwater Systems}{Portland, OR}
+\begin{itemize}
+  \item Led the redesign of the order-processing service, cutting average response time by 40\%.
+  \item Introduced automated integration testing that reduced production incidents by a third.
+  \item Mentored four junior engineers and ran the weekly code review rotation.
+  \item Migrated three legacy batch jobs to a queue-based architecture with zero downtime.
+\end{itemize}
+\vspace{4pt}
+\entry{Software Engineer}{Jun 2019 -- Feb 2022}{Northfield Analytics}{Eugene, OR}
+\begin{itemize}
+  \item Built dashboards used daily by 200 analysts, replacing a set of manual spreadsheets.
+  \item Wrote data import tools that handle files with over ten million rows.
+  \item Improved build times by 55\% through caching and dependency cleanup.
+\end{itemize}
+
+\section{Education}
+\entry{B.S. in Computer Science}{2015 -- 2019}{Cascade Valley University}{Springfield, OR}
+Graduated with honors. Capstone project: a route-planning tool for campus shuttles.
+
+\section{Skills}
+\textbf{Languages:} Python, TypeScript, SQL, Go \\
+\textbf{Tools:} Git, Docker, PostgreSQL, Linux, GitHub Actions \\
+\textbf{Practices:} Code review, test-driven development, technical writing
+
+\section{Projects}
+\entry{Trailhead}{2023}{Open-source hiking log}{\href{https://example.com/trailhead}{example.com/trailhead}}
+\begin{itemize}
+  \item Built a small web app for logging hikes, with maps and elevation charts.
+  \item Maintained by five contributors; over 300 stars from the community.
+\end{itemize}
+
+\end{document}
