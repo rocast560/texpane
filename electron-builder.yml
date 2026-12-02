@@ -1,0 +1,28 @@
+appId: io.github.rocast560.texpane
+productName: TexPane
+copyright: Copyright (c) 2026 rocast560
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+asar: true
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TexPane
+  artifactName: TexPane-Setup-${version}.exe
+portable:
+  artifactName: TexPane-${version}-portable.exe
+publish: null
