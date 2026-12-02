@@ -1,0 +1,2 @@
+{"type":"system","subtype":"init","cwd":"C:/Users/user/Documents/resume","session_id":"11111111-2222-3333-4444-555555555555","model":"claude-haiku-5-5","permissionMode":"acceptEdits","claude_code_version":"2.1.334","tools":["Read","Edit","Write","Glob","Grep"]}
+{"type":"result","subtype":"error_during_execution","is_error":true,"session_id":"11111111-2222-3333-4444-555555555555","num_turns":1,"duration_ms":900,"total_cost_usd":0.001,"permission_denials":[{"tool_name":"Bash","tool_use_id":"toolu_01ERROR","tool_input":{"command":"pdflatex a.tex"}}]}

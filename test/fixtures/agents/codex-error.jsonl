@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01aaaaaa-bbbb-7ccc-dddd-eeeeeeeeeeee"}
+{"type":"turn.started"}
+{"type":"error","message":"stream disconnected"}
+{"type":"turn.failed","error":{"message":"unauthorized"}}
