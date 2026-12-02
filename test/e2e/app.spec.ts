@@ -13,8 +13,10 @@ test.beforeAll(async () => {
   const folder = path.join(work, 'My Résumé');
   fs.mkdirSync(folder);
   fs.copyFileSync(path.join(repo, 'src/main/templates/classic.tex'), path.join(folder, 'resume.tex'));
+  // TEXPANE_EXE=dist/win-unpacked/TexPane.exe runs the same checks against a packaged build.
+  const exe = process.env.TEXPANE_EXE;
   app = await electron.launch({
-    args: [repo],
+    ...(exe ? { executablePath: path.resolve(repo, exe), args: [] } : { args: [repo] }),
     cwd: repo,
     env: {
       ...process.env,
